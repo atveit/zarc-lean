@@ -1,10 +1,10 @@
+<p align="center">
+  <img src="figures/zarc_lean_hero_banner.jpg" alt="zarc-lean — Exact Retrieval for Lean 4 Formal Math (38,591 Declarations, 100% Exact, 99.5% Pruned, 0.59 ms, Zero sorry)" width="100%" />
+</p>
+
 # zarc-lean
 
 Companion benchmark and reference repository for **"Exact Retrieval for Formal Math: Prototyping Zarc on a Slice of Google's Lean 4 Repositories"** ([blog post](https://amund.blog/exact-retrieval-zarc-lean4-formal-math/)).
-
-<p align="center">
-  <img src="figures/fig_lean_filtered_premise_cliff.png" alt="Filtered Lean 4 Premise Cliff — Zarc Exact Certified Exclusion vs. Filtered HNSW on 38,591 real declarations from google-deepmind/formal-papers" width="100%" />
-</p>
 
 > **Series & Sibling Companions:**
 > - **Series Overview:** [Exact Retrieval Across Docs, Code, and Math](https://amund.blog/exact-retrieval-across-docs-code-math/)
