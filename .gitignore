@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+data/raw/
+data/embeddings/
+*.npz
+*.npy
+dist/
+build/
+*.egg-info/

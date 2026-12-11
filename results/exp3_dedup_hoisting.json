@@ -1,0 +1,891 @@
+{
+  "metadata": {
+    "experiment": "exp3_dedup_hoisting",
+    "data_dir": "/Users/amund/src/zarc-lean/data/embeddings",
+    "n_total_corpus": 38591,
+    "embedding_dim": 384,
+    "seed": 42,
+    "phase_a": {
+      "n_paper_corpus": 14073,
+      "n_unique_papers": 270,
+      "n_queries": 800,
+      "dedup_k": 20,
+      "zarc_backend": "mlx"
+    },
+    "phase_b": {
+      "n_initial_active": 18000,
+      "n_eval_queries": 200,
+      "n_steps": 10,
+      "step_batch_size": 900,
+      "hnsw_ef_search": 64,
+      "hnsw_bytes_per_node_est": 1740,
+      "zarc_padded_width": 192,
+      "zarc_backend": "mlx"
+    }
+  },
+  "dedup_discovery": [
+    {
+      "label": "\u03c4 \u2265 0.85",
+      "threshold": 0.85,
+      "n_queries": 800,
+      "n_exact_pairs": 15392,
+      "mean_sig_token_overlap": 0.2921,
+      "methods": {
+        "zarc_exact": {
+          "recall": 1.0,
+          "n_found_pairs": 15392,
+          "latency_ms_per_query": 2.839
+        },
+        "hnsw_in_traversal_ef32": {
+          "recall": 0.952118,
+          "n_found_pairs": 14655,
+          "latency_ms_per_query": 1.1712
+        },
+        "hnsw_post_filter_ef32": {
+          "recall": 0.585434,
+          "n_found_pairs": 9011,
+          "latency_ms_per_query": 0.0489
+        },
+        "hnsw_in_traversal_ef64": {
+          "recall": 0.984602,
+          "n_found_pairs": 15155,
+          "latency_ms_per_query": 1.3482
+        },
+        "hnsw_post_filter_ef64": {
+          "recall": 0.5842,
+          "n_found_pairs": 8992,
+          "latency_ms_per_query": 0.0682
+        },
+        "hnsw_in_traversal_ef128": {
+          "recall": 0.993633,
+          "n_found_pairs": 15294,
+          "latency_ms_per_query": 1.694
+        },
+        "hnsw_post_filter_ef128": {
+          "recall": 0.581601,
+          "n_found_pairs": 8952,
+          "latency_ms_per_query": 0.0979
+        }
+      }
+    },
+    {
+      "label": "\u03c4 \u2265 0.90",
+      "threshold": 0.9,
+      "n_queries": 800,
+      "n_exact_pairs": 8685,
+      "mean_sig_token_overlap": 0.3133,
+      "methods": {
+        "zarc_exact": {
+          "recall": 1.0,
+          "n_found_pairs": 8685,
+          "latency_ms_per_query": 2.839
+        },
+        "hnsw_in_traversal_ef32": {
+          "recall": 0.974093,
+          "n_found_pairs": 8460,
+          "latency_ms_per_query": 1.1712
+        },
+        "hnsw_post_filter_ef32": {
+          "recall": 0.69787,
+          "n_found_pairs": 6061,
+          "latency_ms_per_query": 0.0489
+        },
+        "hnsw_in_traversal_ef64": {
+          "recall": 0.993437,
+          "n_found_pairs": 8628,
+          "latency_ms_per_query": 1.3482
+        },
+        "hnsw_post_filter_ef64": {
+          "recall": 0.700288,
+          "n_found_pairs": 6082,
+          "latency_ms_per_query": 0.0682
+        },
+        "hnsw_in_traversal_ef128": {
+          "recall": 0.997582,
+          "n_found_pairs": 8664,
+          "latency_ms_per_query": 1.694
+        },
+        "hnsw_post_filter_ef128": {
+          "recall": 0.6981,
+          "n_found_pairs": 6063,
+          "latency_ms_per_query": 0.0979
+        }
+      }
+    },
+    {
+      "label": "\u03c4 \u2265 0.92",
+      "threshold": 0.92,
+      "n_queries": 800,
+      "n_exact_pairs": 3007,
+      "mean_sig_token_overlap": 0.3473,
+      "methods": {
+        "zarc_exact": {
+          "recall": 1.0,
+          "n_found_pairs": 3007,
+          "latency_ms_per_query": 2.839
+        },
+        "hnsw_in_traversal_ef32": {
+          "recall": 0.986365,
+          "n_found_pairs": 2966,
+          "latency_ms_per_query": 1.1712
+        },
+        "hnsw_post_filter_ef32": {
+          "recall": 0.814433,
+          "n_found_pairs": 2449,
+          "latency_ms_per_query": 0.0489
+        },
+        "hnsw_in_traversal_ef64": {
+          "recall": 0.996674,
+          "n_found_pairs": 2997,
+          "latency_ms_per_query": 1.3482
+        },
+        "hnsw_post_filter_ef64": {
+          "recall": 0.818756,
+          "n_found_pairs": 2462,
+          "latency_ms_per_query": 0.0682
+        },
+        "hnsw_in_traversal_ef128": {
+          "recall": 0.999667,
+          "n_found_pairs": 3006,
+          "latency_ms_per_query": 1.694
+        },
+        "hnsw_post_filter_ef128": {
+          "recall": 0.818756,
+          "n_found_pairs": 2462,
+          "latency_ms_per_query": 0.0979
+        }
+      }
+    },
+    {
+      "label": "\u03c4 \u2265 0.95",
+      "threshold": 0.95,
+      "n_queries": 800,
+      "n_exact_pairs": 147,
+      "mean_sig_token_overlap": 0.4674,
+      "methods": {
+        "zarc_exact": {
+          "recall": 1.0,
+          "n_found_pairs": 147,
+          "latency_ms_per_query": 2.839
+        },
+        "hnsw_in_traversal_ef32": {
+          "recall": 1.0,
+          "n_found_pairs": 147,
+          "latency_ms_per_query": 1.1712
+        },
+        "hnsw_post_filter_ef32": {
+          "recall": 0.986395,
+          "n_found_pairs": 145,
+          "latency_ms_per_query": 0.0489
+        },
+        "hnsw_in_traversal_ef64": {
+          "recall": 1.0,
+          "n_found_pairs": 147,
+          "latency_ms_per_query": 1.3482
+        },
+        "hnsw_post_filter_ef64": {
+          "recall": 1.0,
+          "n_found_pairs": 147,
+          "latency_ms_per_query": 0.0682
+        },
+        "hnsw_in_traversal_ef128": {
+          "recall": 1.0,
+          "n_found_pairs": 147,
+          "latency_ms_per_query": 1.694
+        },
+        "hnsw_post_filter_ef128": {
+          "recall": 1.0,
+          "n_found_pairs": 147,
+          "latency_ms_per_query": 0.0979
+        }
+      }
+    }
+  ],
+  "example_duplicate_pairs": [
+    {
+      "rank": 1,
+      "cosine_similarity": 0.948467,
+      "signature_token_overlap": 0.391304,
+      "paper_a_id": "2112.04992",
+      "paper_b_id": "2111.04296",
+      "decl_a_full_name": "Papers.arxiv_2112_04992.coe_le_inv_of_le_one",
+      "decl_b_full_name": "Papers.arxiv_2111_04296.inv_sub_one_add_log_le",
+      "decl_a_short_name": "coe_le_inv_of_le_one",
+      "decl_b_short_name": "inv_sub_one_add_log_le",
+      "decl_a_kind": "lemma",
+      "decl_b_kind": "lemma",
+      "decl_a_signature": "{x : \u211d} (hx0 : 0 \u2264 x) (hx1 : x \u2264 1) : x \u2264 x\u207b\u00b9",
+      "decl_b_signature": "{r : \u211d} (hr : 0 < r) : 1 / r - 1 + Real.log r \u2264 (r - 1) ^ 2 / r",
+      "decl_a_file_path": "arxiv/2112.04992/Papers/arxiv_2112_04992/CompactAge.lean",
+      "decl_b_file_path": "arxiv/2111.04296/Papers/arxiv_2111_04296/ElemSymmScaling.lean",
+      "found_by_zarc": true,
+      "found_by_hnsw_filtered_ef64": false,
+      "found_by_hnsw_global_ef64": false
+    },
+    {
+      "rank": 2,
+      "cosine_similarity": 0.946235,
+      "signature_token_overlap": 0.242424,
+      "paper_a_id": "2102.01949",
+      "paper_b_id": "2102.08676",
+      "decl_a_full_name": "Papers.arxiv_2102_01949.pos_coeff_five_zpow_nonneg",
+      "decl_b_full_name": "Papers.arxiv_2102_08676.coeff_comp_neg_X",
+      "decl_a_short_name": "pos_coeff_five_zpow_nonneg",
+      "decl_b_short_name": "coeff_comp_neg_X",
+      "decl_a_kind": "lemma",
+      "decl_b_kind": "lemma",
+      "decl_a_signature": "{t : \u2115} {c : Fin t \u2192 \u2124} (hc : \u2200 i, 0 < c i) (hsum : \u2211 i : Fin t, c i \u2264 3) {n : \u2115} {k : Fin t \u2192 \u2124} (hk : ((n : \u2124) ^ 2 : \u211a) = \u2211 i : Fin t, (c i : \u211a) * (5 : \u211a) ^ (k i)) : \u2200 i : Fin t, 0 \u2264 k i",
+      "decl_b_signature": "(P : \u211a[X]) (i : \u2115) : (P.comp (-Polynomial.X)).coeff i = (-1 : \u211a) ^ i * P.coeff i",
+      "decl_a_file_path": "arxiv/2102.01949/Papers/arxiv_2102_01949/SquareSparsity.lean",
+      "decl_b_file_path": "arxiv/2102.08676/Papers/arxiv_2102_08676/BinomialCoeffs.lean",
+      "found_by_zarc": true,
+      "found_by_hnsw_filtered_ef64": true,
+      "found_by_hnsw_global_ef64": false
+    },
+    {
+      "rank": 3,
+      "cosine_similarity": 0.94426,
+      "signature_token_overlap": 0.3,
+      "paper_a_id": "2107.10660",
+      "paper_b_id": "2108.12260",
+      "decl_a_full_name": "Papers.arxiv_2107_10660.claim4_2k2",
+      "decl_b_full_name": "Papers.arxiv_2108_12260.ne_add_two",
+      "decl_a_short_name": "claim4_2k2",
+      "decl_b_short_name": "ne_add_two",
+      "decl_a_kind": "theorem",
+      "decl_b_kind": "lemma",
+      "decl_a_signature": "{V : Type*} {G : SimpleGraph V} (f : twoK2Graph \u21aag G) (huniv : Set.range f = Set.univ) : Nonempty (G \u2243g twoK2Graph)",
+      "decl_b_signature": "{V : Type*} {G : SimpleGraph V} {t : \u2115} [NeZero t] (ht : 5 \u2264 t) (f : cycleGraph t \u21aag G) (i : Fin t) : f i \u2260 f (i + 2)",
+      "decl_a_file_path": "arxiv/2107.10660/Papers/arxiv_2107_10660/SplitChar.lean",
+      "decl_b_file_path": "arxiv/2108.12260/Papers/arxiv_2108_12260/ThreePrimes.lean",
+      "found_by_zarc": true,
+      "found_by_hnsw_filtered_ef64": true,
+      "found_by_hnsw_global_ef64": false
+    },
+    {
+      "rank": 4,
+      "cosine_similarity": 0.943126,
+      "signature_token_overlap": 0.28,
+      "paper_a_id": "2106.03057",
+      "paper_b_id": "2106.10001",
+      "decl_a_full_name": "Papers.arxiv_2106_03057.two_le_rpow_kirilaAlpha_one",
+      "decl_b_full_name": "Papers.arxiv_2106_10001.exists_nonneg_sub_of_le",
+      "decl_a_short_name": "two_le_rpow_kirilaAlpha_one",
+      "decl_b_short_name": "exists_nonneg_sub_of_le",
+      "decl_a_kind": "lemma",
+      "decl_b_kind": "lemma",
+      "decl_a_signature": "{T : \u211d} (hT : Real.exp (Real.exp 10) \u2264 T) : 2 \u2264 T ^ kirilaAlpha 1 T",
+      "decl_b_signature": "{k\u2080 k : \u2115} (hk : k\u2080 \u2264 k) : \u2203 u : \u211d, 0 \u2264 u \u2227 (k : \u211d) = u + (k\u2080 : \u211d)",
+      "decl_a_file_path": "arxiv/2106.03057/Papers/arxiv_2106_03057/Defs.lean",
+      "decl_b_file_path": "arxiv/2106.10001/Papers/arxiv_2106_10001/PolyBounds.lean",
+      "found_by_zarc": true,
+      "found_by_hnsw_filtered_ef64": true,
+      "found_by_hnsw_global_ef64": false
+    },
+    {
+      "rank": 5,
+      "cosine_similarity": 0.942836,
+      "signature_token_overlap": 0.318182,
+      "paper_a_id": "2105.07293",
+      "paper_b_id": "2111.10825",
+      "decl_a_full_name": "Papers.arxiv_2105_07293.sec4_denDC_ne",
+      "decl_b_full_name": "Papers.arxiv_2111_10825.sq_emod_eight_mem'",
+      "decl_a_short_name": "sec4_denDC_ne",
+      "decl_b_short_name": "sq_emod_eight_mem'",
+      "decl_a_kind": "lemma",
+      "decl_b_kind": "lemma",
+      "decl_a_signature": "{k : \u211a} (hk1 : k \u2260 1) (hkm1 : k \u2260 -1) : 2 * (k - 1) * (k + 1) * (k ^ 2 + 2) * (k ^ 2 - k + 1) ^ 2 * (2 * k ^ 2 + k + 2) \u2260 0",
+      "decl_b_signature": "(a : \u2124) : a ^ 2 % 8 = 0 \u2228 a ^ 2 % 8 = 1 \u2228 a ^ 2 % 8 = 4",
+      "decl_a_file_path": "arxiv/2105.07293/Papers/arxiv_2105_07293/TorsionZ2Z6.lean",
+      "decl_b_file_path": "arxiv/2111.10825/Papers/arxiv_2111_10825/CaseEngines.lean",
+      "found_by_zarc": true,
+      "found_by_hnsw_filtered_ef64": true,
+      "found_by_hnsw_global_ef64": false
+    }
+  ],
+  "hoisting_churn": [
+    {
+      "churn_pct": 0,
+      "step": 0,
+      "n_removed_cumulative": 0,
+      "n_added_cumulative": 0,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.4658,
+          "latency_p50_ms": 0.8098,
+          "latency_p95_ms": 3.1947,
+          "latency_p99_ms": 4.7408,
+          "batch_latency_ms_per_query": 0.6545,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.998,
+          "latency_ms": 9.2318,
+          "latency_p50_ms": 10.0766,
+          "latency_p95_ms": 15.3223,
+          "latency_p99_ms": 19.6316,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.997,
+          "latency_ms": 9.1973,
+          "latency_p50_ms": 9.8599,
+          "latency_p95_ms": 15.8705,
+          "latency_p99_ms": 20.2112,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 5,
+      "step": 1,
+      "n_removed_cumulative": 900,
+      "n_added_cumulative": 900,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.0259,
+          "latency_p50_ms": 0.8233,
+          "latency_p95_ms": 2.6985,
+          "latency_p99_ms": 3.6543,
+          "batch_latency_ms_per_query": 0.5808,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 900,
+          "active_count": 18000,
+          "total_count": 18900,
+          "tombstone_memory_bytes": 345600,
+          "tombstone_overhead_mb": 0.3296,
+          "tombstone_overhead_pct": 4.76
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.998,
+          "latency_ms": 9.2984,
+          "latency_p50_ms": 10.0864,
+          "latency_p95_ms": 15.4756,
+          "latency_p99_ms": 19.4252,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 900,
+          "active_count": 18000,
+          "total_count": 18900,
+          "tombstone_memory_bytes": 1566000,
+          "tombstone_overhead_mb": 1.4935,
+          "tombstone_overhead_pct": 4.76
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9955,
+          "latency_ms": 9.449,
+          "latency_p50_ms": 9.9988,
+          "latency_p95_ms": 17.4564,
+          "latency_p99_ms": 19.7894,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 10,
+      "step": 2,
+      "n_removed_cumulative": 1800,
+      "n_added_cumulative": 1800,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.0314,
+          "latency_p50_ms": 0.8059,
+          "latency_p95_ms": 2.5942,
+          "latency_p99_ms": 3.7378,
+          "batch_latency_ms_per_query": 0.5554,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 1800,
+          "active_count": 18000,
+          "total_count": 19800,
+          "tombstone_memory_bytes": 691200,
+          "tombstone_overhead_mb": 0.6592,
+          "tombstone_overhead_pct": 9.09
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.9975,
+          "latency_ms": 10.3033,
+          "latency_p50_ms": 11.2611,
+          "latency_p95_ms": 17.6629,
+          "latency_p99_ms": 21.775,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 1800,
+          "active_count": 18000,
+          "total_count": 19800,
+          "tombstone_memory_bytes": 3132000,
+          "tombstone_overhead_mb": 2.9869,
+          "tombstone_overhead_pct": 9.09
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.993,
+          "latency_ms": 9.7471,
+          "latency_p50_ms": 10.758,
+          "latency_p95_ms": 15.6849,
+          "latency_p99_ms": 20.9371,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 15,
+      "step": 3,
+      "n_removed_cumulative": 2700,
+      "n_added_cumulative": 2700,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.0527,
+          "latency_p50_ms": 0.8365,
+          "latency_p95_ms": 2.9404,
+          "latency_p99_ms": 3.7254,
+          "batch_latency_ms_per_query": 0.602,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 2700,
+          "active_count": 18000,
+          "total_count": 20700,
+          "tombstone_memory_bytes": 1036800,
+          "tombstone_overhead_mb": 0.9888,
+          "tombstone_overhead_pct": 13.04
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.9975,
+          "latency_ms": 10.6141,
+          "latency_p50_ms": 11.6626,
+          "latency_p95_ms": 17.4836,
+          "latency_p99_ms": 23.6049,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 2700,
+          "active_count": 18000,
+          "total_count": 20700,
+          "tombstone_memory_bytes": 4698000,
+          "tombstone_overhead_mb": 4.4804,
+          "tombstone_overhead_pct": 13.04
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9905,
+          "latency_ms": 9.5139,
+          "latency_p50_ms": 10.2936,
+          "latency_p95_ms": 15.6962,
+          "latency_p99_ms": 19.839,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 20,
+      "step": 4,
+      "n_removed_cumulative": 3600,
+      "n_added_cumulative": 3600,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.0644,
+          "latency_p50_ms": 0.8765,
+          "latency_p95_ms": 2.7998,
+          "latency_p99_ms": 3.8229,
+          "batch_latency_ms_per_query": 0.6165,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 3600,
+          "active_count": 18000,
+          "total_count": 21600,
+          "tombstone_memory_bytes": 1382400,
+          "tombstone_overhead_mb": 1.3184,
+          "tombstone_overhead_pct": 16.67
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.997,
+          "latency_ms": 10.9523,
+          "latency_p50_ms": 11.8221,
+          "latency_p95_ms": 17.8172,
+          "latency_p99_ms": 23.3152,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 3600,
+          "active_count": 18000,
+          "total_count": 21600,
+          "tombstone_memory_bytes": 6264000,
+          "tombstone_overhead_mb": 5.9738,
+          "tombstone_overhead_pct": 16.67
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9915,
+          "latency_ms": 9.8126,
+          "latency_p50_ms": 10.5329,
+          "latency_p95_ms": 16.8626,
+          "latency_p99_ms": 20.9706,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 25,
+      "step": 5,
+      "n_removed_cumulative": 4500,
+      "n_added_cumulative": 4500,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.1717,
+          "latency_p50_ms": 0.9622,
+          "latency_p95_ms": 3.2558,
+          "latency_p99_ms": 3.9271,
+          "batch_latency_ms_per_query": 0.6472,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 4500,
+          "active_count": 18000,
+          "total_count": 22500,
+          "tombstone_memory_bytes": 1728000,
+          "tombstone_overhead_mb": 1.6479,
+          "tombstone_overhead_pct": 20.0
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.9965,
+          "latency_ms": 11.7003,
+          "latency_p50_ms": 12.6578,
+          "latency_p95_ms": 19.4185,
+          "latency_p99_ms": 24.0345,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 4500,
+          "active_count": 18000,
+          "total_count": 22500,
+          "tombstone_memory_bytes": 7830000,
+          "tombstone_overhead_mb": 7.4673,
+          "tombstone_overhead_pct": 20.0
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9935,
+          "latency_ms": 9.6587,
+          "latency_p50_ms": 10.4518,
+          "latency_p95_ms": 16.6042,
+          "latency_p99_ms": 19.7443,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 30,
+      "step": 6,
+      "n_removed_cumulative": 5400,
+      "n_added_cumulative": 5400,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.1378,
+          "latency_p50_ms": 0.9051,
+          "latency_p95_ms": 3.0792,
+          "latency_p99_ms": 4.0135,
+          "batch_latency_ms_per_query": 0.5995,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 5400,
+          "active_count": 18000,
+          "total_count": 23400,
+          "tombstone_memory_bytes": 2073600,
+          "tombstone_overhead_mb": 1.9775,
+          "tombstone_overhead_pct": 23.08
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.997,
+          "latency_ms": 12.1874,
+          "latency_p50_ms": 13.257,
+          "latency_p95_ms": 19.9314,
+          "latency_p99_ms": 25.531,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 5400,
+          "active_count": 18000,
+          "total_count": 23400,
+          "tombstone_memory_bytes": 9396000,
+          "tombstone_overhead_mb": 8.9607,
+          "tombstone_overhead_pct": 23.08
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9915,
+          "latency_ms": 9.9906,
+          "latency_p50_ms": 10.6361,
+          "latency_p95_ms": 15.946,
+          "latency_p99_ms": 20.7764,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 35,
+      "step": 7,
+      "n_removed_cumulative": 6300,
+      "n_added_cumulative": 6300,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 1.1271,
+          "latency_p50_ms": 0.9241,
+          "latency_p95_ms": 3.1569,
+          "latency_p99_ms": 3.8852,
+          "batch_latency_ms_per_query": 0.6164,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 6300,
+          "active_count": 18000,
+          "total_count": 24300,
+          "tombstone_memory_bytes": 2419200,
+          "tombstone_overhead_mb": 2.3071,
+          "tombstone_overhead_pct": 25.93
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.9975,
+          "latency_ms": 12.9504,
+          "latency_p50_ms": 14.1761,
+          "latency_p95_ms": 20.8032,
+          "latency_p99_ms": 26.4697,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 6300,
+          "active_count": 18000,
+          "total_count": 24300,
+          "tombstone_memory_bytes": 10962000,
+          "tombstone_overhead_mb": 10.4542,
+          "tombstone_overhead_pct": 25.93
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.994,
+          "latency_ms": 10.1051,
+          "latency_p50_ms": 11.0149,
+          "latency_p95_ms": 17.0145,
+          "latency_p99_ms": 20.2268,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 40,
+      "step": 8,
+      "n_removed_cumulative": 7200,
+      "n_added_cumulative": 7200,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 2.9553,
+          "latency_p50_ms": 2.0568,
+          "latency_p95_ms": 9.1377,
+          "latency_p99_ms": 15.475,
+          "batch_latency_ms_per_query": 1.2737,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 7200,
+          "active_count": 18000,
+          "total_count": 25200,
+          "tombstone_memory_bytes": 2764800,
+          "tombstone_overhead_mb": 2.6367,
+          "tombstone_overhead_pct": 28.57
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.9985,
+          "latency_ms": 246.4122,
+          "latency_p50_ms": 177.5446,
+          "latency_p95_ms": 725.0573,
+          "latency_p99_ms": 1311.3435,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 7200,
+          "active_count": 18000,
+          "total_count": 25200,
+          "tombstone_memory_bytes": 12528000,
+          "tombstone_overhead_mb": 11.9476,
+          "tombstone_overhead_pct": 28.57
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.993,
+          "latency_ms": 217.9521,
+          "latency_p50_ms": 159.4976,
+          "latency_p95_ms": 593.0542,
+          "latency_p99_ms": 1160.8911,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 45,
+      "step": 9,
+      "n_removed_cumulative": 8100,
+      "n_added_cumulative": 8100,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 58.6811,
+          "latency_p50_ms": 28.7551,
+          "latency_p95_ms": 160.4928,
+          "latency_p99_ms": 503.085,
+          "batch_latency_ms_per_query": 30.4755,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 8100,
+          "active_count": 18000,
+          "total_count": 26100,
+          "tombstone_memory_bytes": 3110400,
+          "tombstone_overhead_mb": 2.9663,
+          "tombstone_overhead_pct": 31.03
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.9985,
+          "latency_ms": 344.2706,
+          "latency_p50_ms": 173.1709,
+          "latency_p95_ms": 1068.6751,
+          "latency_p99_ms": 3455.5965,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 8100,
+          "active_count": 18000,
+          "total_count": 26100,
+          "tombstone_memory_bytes": 14094000,
+          "tombstone_overhead_mb": 13.4411,
+          "tombstone_overhead_pct": 31.03
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9945,
+          "latency_ms": 61.1935,
+          "latency_p50_ms": 54.3891,
+          "latency_p95_ms": 138.0016,
+          "latency_p99_ms": 268.6164,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    },
+    {
+      "churn_pct": 50,
+      "step": 10,
+      "n_removed_cumulative": 9000,
+      "n_added_cumulative": 9000,
+      "n_active_corpus": 18000,
+      "n_eval_queries": 200,
+      "methods": {
+        "zarc_exact": {
+          "recall_at_10": 1.0,
+          "latency_ms": 35.6626,
+          "latency_p50_ms": 25.6788,
+          "latency_p95_ms": 76.4823,
+          "latency_p99_ms": 176.557,
+          "batch_latency_ms_per_query": 12.7041,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 9000,
+          "active_count": 18000,
+          "total_count": 27000,
+          "tombstone_memory_bytes": 3456000,
+          "tombstone_overhead_mb": 3.2959,
+          "tombstone_overhead_pct": 33.33
+        },
+        "hnsw_tombstone_ef64": {
+          "recall_at_10": 0.999,
+          "latency_ms": 171.6533,
+          "latency_p50_ms": 94.8004,
+          "latency_p95_ms": 445.4316,
+          "latency_p99_ms": 1538.1203,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 9000,
+          "active_count": 18000,
+          "total_count": 27000,
+          "tombstone_memory_bytes": 15660000,
+          "tombstone_overhead_mb": 14.9345,
+          "tombstone_overhead_pct": 33.33
+        },
+        "hnsw_replace_deleted_ef64": {
+          "recall_at_10": 0.9935,
+          "latency_ms": 86.204,
+          "latency_p50_ms": 63.8676,
+          "latency_p95_ms": 181.6726,
+          "latency_p99_ms": 304.5046,
+          "deleted_id_leaks": 0,
+          "tombstone_count": 0,
+          "active_count": 18000,
+          "total_count": 18000,
+          "tombstone_memory_bytes": 0,
+          "tombstone_overhead_mb": 0.0,
+          "tombstone_overhead_pct": 0.0
+        }
+      }
+    }
+  ]
+}

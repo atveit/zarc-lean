@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "lean_binary": "/Users/amund/.elan/bin/lean",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_file": "lean_verify/AuditDemo.lean",
+  "exit_code": 0,
+  "elapsed_seconds": 4.7082,
+  "standard_axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "expected_megatheorem_axioms": [
+    "Megatheorem.prime_gap_bound"
+  ],
+  "sorry_detected": false,
+  "groups": {
+    "standard_axioms_only": [
+      "PaperLib.hoisted_sum_double_eq",
+      "PaperA.refactored_energy_sum",
+      "PaperB.refactored_degree_sum"
+    ],
+    "uses_megatheorem": [
+      "PaperC.downstream_bound"
+    ]
+  },
+  "theorems": [
+    {
+      "theorem": "PaperLib.hoisted_sum_double_eq",
+      "axioms": [
+        "propext"
+      ],
+      "custom_axioms": [],
+      "uses_sorry": false,
+      "classification": "standard_axioms_only"
+    },
+    {
+      "theorem": "PaperA.refactored_energy_sum",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "custom_axioms": [],
+      "uses_sorry": false,
+      "classification": "standard_axioms_only"
+    },
+    {
+      "theorem": "PaperB.refactored_degree_sum",
+      "axioms": [
+        "propext"
+      ],
+      "custom_axioms": [],
+      "uses_sorry": false,
+      "classification": "standard_axioms_only"
+    },
+    {
+      "theorem": "PaperC.downstream_bound",
+      "axioms": [
+        "propext",
+        "Megatheorem.prime_gap_bound",
+        "Quot.sound"
+      ],
+      "custom_axioms": [
+        "Megatheorem.prime_gap_bound"
+      ],
+      "uses_sorry": false,
+      "classification": "uses_megatheorem"
+    }
+  ],
+  "checks": {
+    "exit_code_zero": true,
+    "no_sorry_ax": true,
+    "all_expected_theorems_present": true,
+    "standard_theorems_clean": true,
+    "megatheorem_separation_verified": true
+  },
+  "raw_output": [
+    "'PaperLib.hoisted_sum_double_eq' depends on axioms: [propext]",
+    "'PaperA.refactored_energy_sum' depends on axioms: [propext, Quot.sound]",
+    "'PaperB.refactored_degree_sum' depends on axioms: [propext]",
+    "'PaperC.downstream_bound' depends on axioms: [propext, Megatheorem.prime_gap_bound, Quot.sound]"
+  ]
+}

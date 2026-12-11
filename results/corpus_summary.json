@@ -1,0 +1,90 @@
+{
+  "seed": 42,
+  "total_declarations": 38591,
+  "paper_declarations": 16500,
+  "paperlib_declarations": 22091,
+  "num_unique_papers_and_modules": 645,
+  "num_2021_nonstd_papers": 20,
+  "num_2021_std_papers_sampled": 250,
+  "num_2021_std_papers_with_decls": 250,
+  "declaration_kinds": {
+    "abbrev": 392,
+    "class": 8,
+    "def": 5022,
+    "inductive": 8,
+    "lemma": 8257,
+    "megatheorem": 79,
+    "structure": 87,
+    "theorem": 24738
+  },
+  "axiom_tier_counts": {
+    "0": 31635,
+    "1": 6956
+  },
+  "megatheorem_decl_count": 79,
+  "megatheorem_corollary_count": 581,
+  "declarations_with_docstring": 26728,
+  "doc_ablation_subset_size": 5000,
+  "doc_ablation_subset_with_docstring": 5000,
+  "premise_queries": {
+    "count": 1000,
+    "with_cross_module_target": 1000,
+    "with_paperlib_target": 1000,
+    "avg_gold_targets": 6.142,
+    "avg_import_cone_size": 339.85
+  },
+  "topic_declaration_counts": {
+    "PaperLib.Algebra": 929,
+    "PaperLib.Combinatorics": 8255,
+    "PaperLib.InformationTheory": 887,
+    "PaperLib.LinearAlgebra": 1705,
+    "PaperLib.NumberTheory": 5318,
+    "PaperLib.Optimization": 1690,
+    "PaperLib.Probability": 3307,
+    "cs.IT": 1105,
+    "math.AG": 533,
+    "math.AP": 502,
+    "math.CO": 2090,
+    "math.DG": 160,
+    "math.DS": 126,
+    "math.FA": 1366,
+    "math.GN": 136,
+    "math.GR": 1874,
+    "math.NA": 1105,
+    "math.NT": 2827,
+    "math.OC": 1105,
+    "math.PR": 1065,
+    "math.ST": 1040,
+    "unknown": 1466
+  },
+  "paperlib_domain_declaration_counts": {
+    "Algebra": 929,
+    "Combinatorics": 8255,
+    "InformationTheory": 887,
+    "LinearAlgebra": 1705,
+    "NumberTheory": 5318,
+    "Optimization": 1690,
+    "Probability": 3307
+  },
+  "embedding": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "embedding_dim": 384,
+    "dtype": "float32",
+    "max_l2_norm_error": 1.7881393432617188e-07,
+    "encode_all_sig_only_sec": 90.89,
+    "encode_doc_subset_sec": 15.7,
+    "benchmark": {
+      "device": "mps",
+      "jina_attempted": true,
+      "jina_fallback_reason": "ImportError: cannot import name 'find_pruneable_heads_and_indices' from 'transformers.pytorch_utils' (/Users/amund/src/zarc-code/.venv/lib/python3.12/site-packages/transformers/pytorch_utils.py)",
+      "bge_load_sec": 1.623,
+      "bge_256_sec": 0.716,
+      "selected_reason": "fallback_to_bge_small_en_v1_5"
+    }
+  },
+  "total_wall_clock_sec": 232.07,
+  "artifacts": {
+    "npz_path": "/Users/amund/src/zarc-lean/data/embeddings/lean_corpus.npz",
+    "metadata_path": "/Users/amund/src/zarc-lean/data/embeddings/metadata.json"
+  }
+}

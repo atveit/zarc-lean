@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zarc-lean"
+version = "0.1.0"
+description = "Exact Certified-Exclusion (Zarc / CertEx) vector retrieval for Lean 4 theorem proving and premise selection"
+requires-python = ">=3.11"
+authors = [{name = "Amund Tveit"}]
+dependencies = [
+    "numpy>=1.26",
+    "hnswlib>=0.8.0",
+    "matplotlib>=3.8",
+    "pytest>=8.0",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.20"]
+embeddings = ["sentence-transformers>=3.0", "torch>=2.4"]
+# On Linux x86-64 with CUDA 12.9 & NVIDIA GPU (SM >= 8.0), install PyTorch cu129 first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu129
+#   pip install libcertex
+cuda = ["libcertex>=0.1.0"]
+all = [
+    "mlx>=0.20",
+    "sentence-transformers>=3.0",
+    "torch>=2.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["zarc_lean*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
